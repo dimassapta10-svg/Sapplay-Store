@@ -92,9 +92,15 @@ class CheckoutController extends Controller
             $total = $total + ($product->price * $quantity);
         }
 
+        $orderCode = 'SP' . date('YmdHis') . random_int(1000, 9999);
+
+        while (Order::where('order_code', $orderCode)->exists()) {
+            $orderCode = 'SP' . date('YmdHis') . random_int(1000, 9999);
+        }
+
         $order = Order::create([
             'user_id' => auth()->id(),
-            'order_code' => 'SP' . date('YmdHis'),
+            'order_code' => $orderCode,
             'total_price' => $total,
             'recipient_name' => $request->recipient_name,
             'phone' => $request->phone,

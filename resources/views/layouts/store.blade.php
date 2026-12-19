@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Sapplay Store') | Gaming Accessories</title>
 
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -207,12 +208,14 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">Produk</a>
                     </li>
+                    @unless(auth()->check() && auth()->user()->role === 'admin')
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('cart.*') ? 'active' : '' }}" href="{{ route('cart.index') }}">
                             <i class="bi bi-cart3"></i> Keranjang
                             <span class="badge bg-primary">{{ array_sum(session('cart', [])) }}</span>
                         </a>
                     </li>
+                    @endunless
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
@@ -276,14 +279,7 @@
                     </p>
                 </div>
 
-                <div class="col-md-3">
-                    <h6 class="footer-title">Navigasi</h6>
-                    <p class="mb-2"><a href="{{ route('home') }}">Beranda</a></p>
-                    <p class="mb-2"><a href="{{ route('products.index') }}">Semua Produk</a></p>
-                    <p class="mb-2"><a href="{{ route('cart.index') }}">Keranjang</a></p>
-                </div>
-
-                <div class="col-md-4">
+                <div class="col-md-6 text-md-end">
                     <h6 class="footer-title">Sapplay Store</h6>
                     <p class="mb-2">Gaming Accessories for PC & Laptop</p>
                     <p class="mb-0">Level Up Your Gaming Setup.</p>

@@ -7,6 +7,7 @@
 
 <div class="container py-4">
 
+@unless(auth()->check() && auth()->user()->role === 'admin')
     <section class="rounded-4 overflow-hidden mb-5" style="background: linear-gradient(120deg, #101b35, #263f6d);">
         <div class="row align-items-center p-4 p-md-5">
             <div class="col-lg-7 text-white py-3">
@@ -41,7 +42,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section>@endunless
 
     <section id="kategori" class="mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -152,6 +153,7 @@
         </div>
     </section>
 
+    @unless(auth()->check() && auth()->user()->role === 'admin')
     <section class="rounded-4 p-4 p-md-5 text-white" style="background: #1b2b4b;">
         <div class="row align-items-center">
             <div class="col-md-8">
@@ -167,7 +169,7 @@
                 </a>
             </div>
         </div>
-    </section>
+    </section>@endunless
 
 </div>
 

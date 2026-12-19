@@ -11,7 +11,7 @@
         <p class="text-info fw-semibold mb-2">SAPPLAY STORE</p>
 
         <h2 class="fw-bold">
-            Halo, {{ auth()->user()->name }}!
+            Halo, {{ auth()->user()->name }} tercinta!
         </h2>
 
         <p class="text-white-50 mb-4">

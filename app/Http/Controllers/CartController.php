@@ -55,6 +55,10 @@ class CartController extends Controller
             'quantity' => 'required|integer|min:1'
         ]);
 
+        if ($product->stock < 1) {
+            return back()->with('error', 'Stok produk habis.');
+        }
+
         if ($request->quantity > $product->stock) {
             return back()->with('error', 'Jumlah pembelian melebihi stok tersedia.');
         }

@@ -7,7 +7,7 @@
 
 <div class="mb-4">
     <p class="text-primary fw-semibold mb-1">SAPPLAY STORE ADMIN</p>
-    <h3 class="fw-bold">Dashboard Admin</h3>
+    <h3 class="fw-bold">Dashboard Adminnya sapplay!</h3>
     <p class="text-muted">
         Selamat datang, {{ auth()->user()->name }}.
         Kelola toko dan pantau aktivitas transaksi di sini.
@@ -81,59 +81,6 @@
 
 </div>
 
-<div class="card border-0 shadow-sm mt-4">
-    <div class="card-body p-4">
-
-        <h5 class="fw-bold mb-1">Menu Pengelolaan</h5>
-
-        <p class="text-muted mb-4">
-            Pilih menu berikut untuk mengelola aktivitas Sapplay Store.
-        </p>
-
-        <div class="row g-3">
-
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100">
-                    <h5>🎮 Kelola Produk</h5>
-                    <p class="text-muted small">
-                        Tambah, ubah, hapus, dan atur stok produk gaming.
-                    </p>
-                    <a href="{{ route('admin.products.index') }}"
-                       class="btn btn-primary w-100">
-                        Buka Produk
-                    </a>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100">
-                    <h5>📂 Kelola Kategori</h5>
-                    <p class="text-muted small">
-                        Atur kategori perlengkapan gaming yang tersedia.
-                    </p>
-                    <a href="{{ route('admin.categories.index') }}"
-                       class="btn btn-outline-primary w-100">
-                        Buka Kategori
-                    </a>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100">
-                    <h5>📦 Data Transaksi</h5>
-                    <p class="text-muted small">
-                        Lihat daftar pesanan dan transaksi pelanggan.
-                    </p>
-                    <a href="{{ route('admin.orders.index') }}"
-                       class="btn btn-outline-dark w-100">
-                        Buka Transaksi
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
 
 <div class="mt-4 text-center">
     <p class="text-muted small">

@@ -77,6 +77,7 @@
                         {{ $product->description ?: 'Belum ada deskripsi untuk produk ini.' }}
                     </p>
 
+                    @unless(auth()->check() && auth()->user()->role === 'admin')
                     @if($product->stock > 0)
 
                         <label for="quantity" class="form-label fw-semibold">
@@ -125,6 +126,7 @@
                             Produk Sedang Habis
                         </button>
                     @endif
+                    @endunless
 
                     <a href="{{ route('products.index') }}"
                         class="btn btn-outline-secondary w-100 mt-3">
@@ -142,8 +144,16 @@
 
 <script>
     document.getElementById('quantity')?.addEventListener('input', function () {
-        document.getElementById('cart_quantity').value = this.value;
-        document.getElementById('buy_quantity').value = this.value;
+        const cartQuantity = document.getElementById('cart_quantity');
+        const buyQuantity = document.getElementById('buy_quantity');
+
+        if (cartQuantity) {
+            cartQuantity.value = this.value;
+        }
+
+        if (buyQuantity) {
+            buyQuantity.value = this.value;
+        }
     });
 </script>
 

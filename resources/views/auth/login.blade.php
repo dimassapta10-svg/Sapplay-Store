@@ -1,47 +1,135 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk | Sapplay Store</title>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+    <style>
+        body {
+            background: transparent;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+        }
+
+        .brand {
+            color: #101b35;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #3678f5;
+        }
+
+        .form-control {
+            padding: 11px 13px;
+        }
+
+        .form-control:focus {
+            border-color: #3678f5;
+            box-shadow: 0 0 0 0.2rem rgba(54,120,245,0.15);
+        }
+
+        .btn-login {
+            background: #3678f5;
+            color: white;
+            padding: 11px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background: #245fd0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <div class="brand">SAPPLAY<span>.</span></div>
+            <h5 class="fw-bold mt-3 mb-1">Selamat Datang!</h5>
+            <p class="text-muted small">Silakan masuk ke akun Sapplay Store.</p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        @if(session('status'))
+            <div class="alert alert-success">
+                {{ session('status') }}
+            </div>
+        @endif
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+        @if($errors->any())
+            <div class="alert alert-danger">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="{{ old('email') }}"
+                    placeholder="Masukkan email"
+                    required
+                    autofocus
+                    autocomplete="username"
+                >
+            </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+            <div class="mb-3">
+                <label for="password" class="form-label">Kata Sandi</label>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Masukkan kata sandi"
+                    required
+                    autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+                Masuk
+            </button>
+
+            <div class="text-center mt-3">
+                <p class="mb-2">
+                    Belum punya akun?
+                    <a href="{{ route('register') }}" class="fw-semibold text-decoration-none">
+                        Daftar sekarang
+                    </a>
+                </p>
+
+                <a href="{{ route('home') }}" class="text-secondary text-decoration-none small">
+                    ← Kembali ke halaman toko
                 </a>
-            @endif
+            </div>
+        </form>
+    </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+</body>
+</html>

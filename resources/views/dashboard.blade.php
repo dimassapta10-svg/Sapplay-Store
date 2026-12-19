@@ -12,7 +12,7 @@
 
     <div class="card mb-4">
         <div class="card-body">
-            <h5>Halo, {{ Auth::user()->name }}!</h5>
+            <h5>Halo, {{ Auth::user()->name }} tercinta!</h5>
             <p class="text-muted mb-0">
                 Selamat berbelanja dan lengkapi kebutuhan gaming setup kamu.
             </p>
